@@ -17,7 +17,7 @@ log() {
 }
 
 #remove older folders before pulling new ones
-sudo rm -rf "$APP_DIR"
+rm -rf "$APP_DIR"
 #cloning app from github
 echo "Downloading Application"
 git clone "$REPO_URL" "$APP_DIR"
@@ -45,17 +45,17 @@ EOF
 
 #building image
 echo "Building Docker Image."
-sudo docker build -t "$IMAGE_NAME" . 
+docker build -t "$IMAGE_NAME" . 
 
 #starting image
 echo "Starting Docker Image."
-sudo docker run -d \
+docker run -d \
     --name "$CONTAINER_NAME" \
     -p "$APP_PORT:5050" \
     -v "$HOST_DB_DIR/user.db:/app/Flask_Login/Flask_login/user.db" \
     "$IMAGE_NAME"
 
-sudo docker run -d \
+docker run -d \
     --name "${CONTAINER_NAME}_2" \
     -p "$((APP_PORT + 1)):5050" \
     -v "$HOST_DB_DIR/user.db:/app/Flask_Login/Flask_login/user.db" \
@@ -63,6 +63,6 @@ sudo docker run -d \
 
 echo "Deployment done. $(date '+%Y-%m-%d %H:%M:%S')"
 
-sudo docker ps --filter "name=$CONTAINER_NAME"
-sudo docker ps --filter "name=${CONTAINER_NAME}_2"
+docker ps --filter "name=$CONTAINER_NAME"
+docker ps --filter "name=${CONTAINER_NAME}_2"
 
