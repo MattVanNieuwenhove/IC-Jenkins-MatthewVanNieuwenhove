@@ -1,7 +1,7 @@
 set -e
 
 #variables
-REPO_URL="https://github.com/MattVanNieuwenhove/IC-Flask-MatthewVannieuwenhove.git"
+REPO_URL="https://github.com/MattVanNieuwenhove/IC-Jenkins-MatthewVannieuwenhove.git"
 APP_DIR="Flask_login_docker"
 IMAGE_NAME="flask_app_docker"
 CONTAINER_NAME="Flask_login"
