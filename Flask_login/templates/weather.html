@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Weather</title>
+</head>
+
+<body>
+
+<h1>Weather forecast</h1>
+
+<div id="weather">Loading...</div>
+
+<script>
+const url = "https://api.open-meteo.com/v1/forecast?latitude=50.6906&longitude=4.2009&hourly=temperature_2m,relative_humidity_2m&timezone=auto";
+
+fetch(url)
+.then(response => response.json())
+.then(data => {
+
+    let output = "";
+
+    for (let i = 0; i < 24; i++) {
+        output += data.hourly.time[i] + " : ";
+        output += data.hourly.temperature_2m[i] + " °C, ";
+        output += data.hourly.relative_humidity_2m[i] + " %<br>";
+    }
+
+    document.getElementById("weather").innerHTML = output;
+
+})
+.catch(error => {
+    document.getElementById("weather").innerHTML = "Error loading weather";
+});
+</script>
+
+</body>
+</html>
